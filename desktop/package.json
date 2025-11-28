@@ -1,0 +1,169 @@
+{
+  "name": "filament-registration-app",
+  "version": "1.0.0",
+  "description": "Windows desktop application for Laravel Filament registration system",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder build --win --publish never",
+    "build:dir": "electron-builder build --win --dir",
+    "build:portable": "electron-builder build --win portable --publish never",
+    "check-icon": "node create-icon.js",
+    "generate-icon": "node generate-placeholder-icon.js",
+    "verify": "node verify-build-config.js",
+    "prebuild": "node verify-build-config.js"
+  },
+  "keywords": [
+    "electron",
+    "laravel",
+    "filament",
+    "desktop",
+    "registration"
+  ],
+  "author": "Filament Registration Team",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1"
+  },
+  "build": {
+    "appId": "com.filament.registration",
+    "productName": "Filament Registration",
+    "copyright": "Copyright © 2025 Filament Registration Team",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "${productName}-${version}-${arch}.${ext}",
+      "publisherName": "Filament Registration Team",
+      "verifyUpdateCodeSignature": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Filament Registration",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "license": "../LICENSE",
+      "warningsAsErrors": false
+    },
+    "portable": {
+      "artifactName": "${productName}-${version}-portable.${ext}"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "package.json",
+      {
+        "from": "../app",
+        "to": "app",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "../bootstrap",
+        "to": "bootstrap",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "../config",
+        "to": "config",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "../database",
+        "to": "database",
+        "filter": [
+          "**/*",
+          "!database.sqlite"
+        ]
+      },
+      {
+        "from": "../public",
+        "to": "public",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "../resources",
+        "to": "resources",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "../routes",
+        "to": "routes",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "../storage",
+        "to": "storage",
+        "filter": [
+          "**/*",
+          "!logs/**/*"
+        ]
+      },
+      {
+        "from": "../vendor",
+        "to": "vendor",
+        "filter": [
+          "**/*"
+        ]
+      },
+      "../artisan",
+      "../composer.json",
+      "../composer.lock",
+      "../.env.example"
+    ],
+    "extraResources": [
+      {
+        "from": "php-bin",
+        "to": "php-bin",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "../database/database.sqlite",
+        "to": "database/database.sqlite"
+      },
+      {
+        "from": "../.env.example",
+        "to": ".env"
+      }
+    ],
+    "asarUnpack": [
+      "**/*.node"
+    ],
+    "compression": "normal",
+    "fileAssociations": [],
+    "protocols": []
+  }
+}

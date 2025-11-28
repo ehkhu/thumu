@@ -9,10 +9,12 @@ class Education extends Model
 {
     use HasFactory;
 
+    protected $table = 'education';
+
     protected $fillable = ['name'];
 
-    public function people()
+    public function registrations()
     {
-        return $this->hasMany(Person::class);
+        return $this->hasMany(Registration::class);
     }
 }

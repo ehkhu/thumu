@@ -22,7 +22,7 @@ return new class extends Migration
             $table->foreignId('village_id')->constrained('villages')->onDelete('cascade');
             $table->foreignId('ethnic_id')->nullable()->constrained('ethnics')->nullOnDelete();
             $table->foreignId('religion_id')->nullable()->constrained('religions')->nullOnDelete();
-            $table->foreignId('education_id')->nullable()->constrained('educations')->nullOnDelete();
+            $table->foreignId('education_id')->nullable()->constrained('education')->nullOnDelete();
             $table->foreignId('position_id')->nullable()->constrained('positions')->nullOnDelete();
 
             // Other fields

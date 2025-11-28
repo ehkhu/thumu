@@ -1,0 +1,24 @@
+Icon File Instructions
+======================
+
+To complete the build configuration, you need to provide an application icon:
+
+1. Create or obtain a Windows icon file (.ico format)
+2. The icon should be at least 256x256 pixels
+3. Save it as "icon.ico" in this directory (desktop/build/)
+
+Recommended icon specifications:
+- Format: .ico
+- Sizes: 16x16, 32x32, 48x48, 64x64, 128x128, 256x256
+- Color depth: 32-bit with alpha channel
+
+You can create an icon from a PNG image using online tools like:
+- https://convertio.co/png-ico/
+- https://www.icoconverter.com/
+
+Or use desktop software like:
+- GIMP (free)
+- Adobe Photoshop
+- IcoFX
+
+Once you have the icon file, replace this instruction file with your icon.ico file.

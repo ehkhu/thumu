@@ -16,8 +16,8 @@ class Village extends Model
         return $this->belongsTo(Township::class);
     }
 
-    public function people()
+    public function registrations()
     {
-        return $this->hasMany(Person::class);
+        return $this->hasMany(Registration::class);
     }
 }

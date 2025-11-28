@@ -11,8 +11,8 @@ class Position extends Model
 
     protected $fillable = ['name'];
 
-    public function people()
+    public function registrations()
     {
-        return $this->hasMany(Person::class);
+        return $this->hasMany(Registration::class);
     }
 }
